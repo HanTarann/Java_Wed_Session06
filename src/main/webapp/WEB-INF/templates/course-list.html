@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout/main-layout}">
+
+<head>
+  <title>Danh sách khóa học</title>
+</head>
+
+<body>
+
+<div layout:fragment="content">
+
+  <div class="container">
+
+    <h2 class="mb-4 text-primary">Danh mục Khóa học</h2>
+
+    <!-- message -->
+    <div th:if="${errorMessage}" class="alert alert-danger" th:text="${errorMessage}"></div>
+    <div th:if="${successMessage}" class="alert alert-success" th:text="${successMessage}"></div>
+
+    <!-- search form -->
+    <div class="card mb-4 shadow-sm">
+      <div class="card-body">
+
+        <form th:action="@{/course/list}" method="get" class="row g-3">
+
+          <div class="col-md-4">
+            <label class="form-label">Level</label>
+            <select name="level" class="form-select">
+              <option value="All" th:selected="${currentLevel == 'All'}">Tất cả</option>
+              <option value="Beginner" th:selected="${currentLevel == 'Beginner'}">Beginner</option>
+              <option value="Intermediate" th:selected="${currentLevel == 'Intermediate'}">Intermediate</option>
+              <option value="Advanced" th:selected="${currentLevel == 'Advanced'}">Advanced</option>
+            </select>
+          </div>
+
+          <div class="col-md-4">
+            <label class="form-label">Học phí tối đa</label>
+            <input type="number"
+                   name="maxFee"
+                   class="form-control"
+                   th:value="${currentMaxFee}">
+          </div>
+
+          <div class="col-md-4 d-flex align-items-end">
+            <button type="submit" class="btn btn-primary w-100">
+              🔍 Tìm kiếm
+            </button>
+          </div>
+
+        </form>
+
+      </div>
+    </div>
+
+
+    <!-- empty message -->
+    <div th:if="${#lists.isEmpty(courses)}"
+         class="alert alert-warning">
+      Hiện chưa có lớp học phù hợp với trình độ này.
+    </div>
+
+
+    <!-- table -->
+    <div th:unless="${#lists.isEmpty(courses)}" class="table-responsive">
+
+      <table class="table table-bordered table-hover">
+
+        <thead class="table-dark">
+        <tr>
+          <th>Mã Khóa</th>
+          <th>Tên</th>
+          <th>Level</th>
+          <th>Học phí</th>
+          <th>Trạng thái</th>
+          <th width="220">Hành động</th>
+        </tr>
+        </thead>
+
+        <tbody>
+
+        <tr th:each="c : ${courses}">
+
+          <td th:text="${c.courseCode}"></td>
+
+          <td th:text="${c.name}"></td>
+
+          <td>
+                    <span class="badge bg-info text-dark"
+                          th:text="${c.level}"></span>
+          </td>
+
+          <td class="text-success fw-bold"
+              th:text="${#numbers.formatDecimal(c.fee,0,'COMMA',0,'POINT')} + ' VNĐ'">
+          </td>
+
+          <td>
+                    <span th:if="${c.isFull}" class="badge bg-danger">
+                        HẾT CHỖ
+                    </span>
+
+            <span th:unless="${c.isFull}" class="badge bg-success">
+                        Còn chỗ
+                    </span>
+          </td>
+
+          <td>
+
+            <a th:href="@{/course/detail/{code}(code=${c.courseCode})}"
+               class="btn btn-sm btn-info">
+              Chi tiết
+            </a>
+
+            <a th:href="@{/course/edit/{id}(id=${c.id})}"
+               class="btn btn-sm btn-warning">
+              Sửa
+            </a>
+
+            <form th:action="@{/course/delete/{id}(id=${c.id})}"
+                  method="post"
+                  style="display:inline;">
+
+              <button type="submit"
+                      class="btn btn-sm btn-danger"
+                      onclick="return confirm('Bạn có chắc chắn muốn hủy?');">
+                Hủy
+              </button>
+
+            </form>
+
+          </td>
+
+        </tr>
+
+        </tbody>
+
+      </table>
+
+    </div>
+
+  </div>
+
+</div>
+
+</body>
+</html>

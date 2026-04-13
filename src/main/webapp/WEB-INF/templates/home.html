@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout/main-layout}">
+
+<head>
+    <title>Trang chủ - EDU-PATH</title>
+</head>
+
+<body>
+
+<div layout:fragment="content">
+
+    <div class="container">
+
+        <div class="text-center p-5 bg-light rounded shadow-sm mt-4">
+
+            <h2 class="text-primary fw-bold"
+                th:text="${welcomeMessage}">
+            </h2>
+
+            <p class="lead text-secondary mt-3">
+                Hệ thống quản lý thông tin, lộ trình và học phí chuyên nghiệp
+                dành cho nhân viên học vụ.
+            </p>
+
+            <div class="mt-4">
+
+                <a th:href="@{/course/list}"
+                   class="btn btn-success btn-lg">
+
+                    📚 Xem danh sách khóa học
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>
